@@ -71,7 +71,7 @@ class Tree:
                 node.steps_from_root = steps
 
                 for child in node.children:
-                    queue.append((child, steps + 1))
+                    queue.append((child, 1 + steps))
 
     def _find_steps_from_leaf(self, min_max):
         """Finds and sets steps_from_leaf for each node in a non-circular tree.
