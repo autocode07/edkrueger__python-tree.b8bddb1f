@@ -20,6 +20,9 @@ class Tree:
     def from_dict(cls, tree_dict):
         """Constructs a tree from a dictionary of this form:
         {"a": {"b": {}, "c": {"d": {}}}}"""
+        if not tree_dict:
+            return None
+    
         root = list(tree_dict.keys())[0]
         children = [cls.from_dict({k: v}) for k, v in tree_dict[root].items()]
         return cls(root, children)
