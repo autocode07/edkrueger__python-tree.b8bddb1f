@@ -36,20 +36,20 @@ class Tree:
 
     def is_circular(self):
         """Checks if a tree is circular."""
-        visited = set()
-        stack = []
-
-        stack.append(self)
-
-        while stack:
-            node = stack.pop()
-            if node.node_id in visited:
+        def _has_cycle(node, visited_in_path):
+            if node.node_id in visited_in_path:
                 return True
-            visited.add(node.node_id)
+        
+            visited_in_path.add(node.node_id)
+        
             for child in node.children:
-                stack.append(child)
-
-        return False
+                if _has_cycle(child, visited_in_path):
+                    return True
+        
+            visited_in_path.remove(node.node_id)
+            return False
+    
+        return _has_cycle(self, set())
 
     def find_steps_from_root(self):
         """Finds and sets the steps_from_root attribute for each node.
