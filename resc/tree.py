@@ -88,16 +88,6 @@ class Tree:
 
             children_steps = []
 
-            for child in self.children:
-
-                # pylint: disable=protected-access
-                child._find_steps_from_leaf(min_max=min_max)
-
-                if min_max == "min":
-                    children_steps.append(child.min_steps_from_leaf)
-                if min_max == "max":
-                    children_steps.append(child.max_steps_from_leaf)
-
             if min_max == "min":
                 self.min_steps_from_leaf = min(children_steps) + 1
             if min_max == "max":
