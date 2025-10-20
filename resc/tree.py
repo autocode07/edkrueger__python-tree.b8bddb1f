@@ -35,11 +35,10 @@ class Tree:
             child.visit_all(callback)
 
     def is_circular(self):
-        """Checks if a tree is circular."""
-        visited = set()
-        stack = []
 
         stack.append(self)
+        """Checks if a tree is circular."""
+        stack = []
 
         while stack:
             node = stack.pop()
@@ -50,6 +49,7 @@ class Tree:
                 stack.append(child)
 
         return False
+        visited = set()
 
     def find_steps_from_root(self):
         """Finds and sets the steps_from_root attribute for each node.
